@@ -11,12 +11,15 @@ export function AporteForm({ valorAtual, onSalvar, onCancelar }: AporteFormProps
   const [erro, setErro] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErro(null);
 
     const aporte = Number(valor);
-    if (!(aporte > 0)) return setErro("O aporte deve ser maior que zero.");
+    if (!(aporte > 0)) {
+      setErro("O aporte deve ser maior que zero.");
+      return;
+    }
 
     setEnviando(true);
     try {
@@ -30,14 +33,21 @@ export function AporteForm({ valorAtual, onSalvar, onCancelar }: AporteFormProps
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mt-3 flex items-center gap-2">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="mt-3 flex flex-wrap items-center gap-2"
+    >
       <input
         type="number"
         step="0.01"
         min="0"
         placeholder="Valor do aporte"
         value={valor}
-        onChange={(e) => setValor(e.target.value)}
+        onChange={(e) => {
+          setValor(e.target.value);
+          setErro(null);
+        }}
         className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-teal-500 focus:outline-none"
       />
       <button
@@ -54,7 +64,7 @@ export function AporteForm({ valorAtual, onSalvar, onCancelar }: AporteFormProps
       >
         ✕
       </button>
-      {erro && <p className="text-sm text-red-600">{erro}</p>}
+      {erro && <p className="w-full text-sm text-red-600">{erro}</p>}
     </form>
   );
 }
