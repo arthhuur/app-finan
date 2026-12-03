@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FormMeta } from "../components/FormMeta";
 import { MetaCard } from "../components/MetaCard";
+import { ConfirmDialog } from "../components/ConfirmDialog";
 import { useMetas } from "../hooks/useMetas";
 import type { Meta, NovaMeta } from "../types/meta";
 
@@ -16,6 +17,9 @@ export default function PainelPage() {
   } = useMetas();
   const [mostrarForm, setMostrarForm] = useState(false);
   const [metaEditando, setMetaEditando] = useState<Meta | null>(null);
+  const [metaParaExcluir, setMetaParaExcluir] = useState<Meta | null>(null);
+  const [excluindo, setExcluindo] = useState(false);
+  const [erroExclusao, setErroExclusao] = useState<string | null>(null);
 
   function abrirNova() {
     setMetaEditando(null);
@@ -40,10 +44,25 @@ export default function PainelPage() {
     return msgErro;
   }
 
-  async function handleExcluir(meta: Meta) {
-    if (!window.confirm(`Excluir a meta "${meta.nome}"?`)) return;
-    const msgErro = await excluirMeta(meta.id);
-    if (msgErro) alert(`Não foi possível excluir: ${msgErro}`);
+  function abrirConfirmacaoExclusao(meta: Meta) {
+    setErroExclusao(null);
+    setMetaParaExcluir(meta);
+  }
+
+  function fecharConfirmacaoExclusao() {
+    if (excluindo) return;
+    setMetaParaExcluir(null);
+  }
+
+  async function confirmarExclusao() {
+    if (!metaParaExcluir) return;
+    setExcluindo(true);
+    const msgErro = await excluirMeta(metaParaExcluir.id);
+    setExcluindo(false);
+    if (msgErro) {
+      setErroExclusao(`Não foi possível excluir: ${msgErro}`);
+    }
+    setMetaParaExcluir(null);
   }
 
   return (
@@ -71,6 +90,8 @@ export default function PainelPage() {
         </div>
       )}
 
+      {erroExclusao && <p className="text-sm text-red-600">{erroExclusao}</p>}
+
       {carregando && <p className="text-slate-500">Carregando metas...</p>}
 
       {!carregando && erro && (
@@ -89,11 +110,21 @@ export default function PainelPage() {
               meta={meta}
               onAporte={(novoValor) => registrarAporte(meta.id, novoValor)}
               onEditar={() => abrirEdicao(meta)}
-              onExcluir={() => handleExcluir(meta)}
+              onExcluir={() => abrirConfirmacaoExclusao(meta)}
             />
           ))}
         </div>
       )}
+
+      <ConfirmDialog
+        aberto={metaParaExcluir !== null}
+        titulo="Excluir meta"
+        mensagem={`Tem certeza que deseja excluir "${metaParaExcluir?.nome ?? ""}"? Essa ação não pode ser desfeita.`}
+        textoConfirmar="Excluir"
+        carregando={excluindo}
+        onConfirmar={confirmarExclusao}
+        onCancelar={fecharConfirmacaoExclusao}
+      />
     </div>
   );
 }
