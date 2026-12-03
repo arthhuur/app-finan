@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FormMeta } from "../components/FormMeta";
 import { MetaCard } from "../components/MetaCard";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { EstadoVazio } from "../components/EstadoVazio";
 import { useMetas } from "../hooks/useMetas";
 import type { Meta, NovaMeta } from "../types/meta";
 
@@ -69,7 +70,7 @@ export default function PainelPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold text-slate-900">Metas</h1>
-        {!mostrarForm && (
+        {!mostrarForm && metas.length > 0 && (
           <button
             onClick={abrirNova}
             className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
@@ -98,8 +99,8 @@ export default function PainelPage() {
         <p className="text-red-600">Erro ao carregar metas: {erro}</p>
       )}
 
-      {!carregando && !erro && metas.length === 0 && (
-        <p className="text-slate-500">Nenhuma meta cadastrada ainda.</p>
+      {!carregando && !erro && metas.length === 0 && !mostrarForm && (
+        <EstadoVazio onCriar={abrirNova} />
       )}
 
       {!carregando && !erro && metas.length > 0 && (
