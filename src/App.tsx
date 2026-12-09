@@ -4,6 +4,8 @@ import LoginPage from "./pages/LoginPage";
 import PainelPage from "./pages/PainelPage";
 import { RotaProtegida } from "./routes/RotaProtegida";
 import { DashboardLayout } from "./layouts/DashboardLayout";
+import RecuperarSenhaPage from './pages/RecuperarSenhaPage'
+import RedefinirSenhaPage from './pages/RedefinirSenhaPage'
 
 export default function App() {
   return (
@@ -12,6 +14,8 @@ export default function App() {
         <Route path="/" element={<Navigate to="/painel" replace />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/cadastro" element={<CadastroPage />} />
+        <Route path="/recuperar-senha" element={<RecuperarSenhaPage />} />
+        <Route path="/redefinir-senha" element={<RedefinirSenhaPage />} />
         <Route
           path="/painel"
           element={
