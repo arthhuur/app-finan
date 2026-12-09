@@ -15,6 +15,21 @@ const formatarMoeda = (valor: number) =>
 const formatarData = (data: string) =>
   new Date(`${data}T00:00:00`).toLocaleDateString("pt-BR");
 
+// NOVO: calcula a situação do prazo
+function calcularPrazo(prazo: string) {
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+  const fim = new Date(`${prazo}T00:00:00`);
+
+  if (fim < hoje) return { vencida: true, meses: 0 };
+
+  let meses =
+    (fim.getFullYear() - hoje.getFullYear()) * 12 +
+    (fim.getMonth() - hoje.getMonth());
+  if (fim.getDate() > hoje.getDate()) meses += 1; // mês parcial conta
+  return { vencida: false, meses: Math.max(meses, 1) };
+}
+
 export function MetaCard({ meta, onAporte, onEditar, onExcluir }: MetaCardProps) {
   const [mostrarAporte, setMostrarAporte] = useState(false);
 
@@ -23,6 +38,12 @@ export function MetaCard({ meta, onAporte, onEditar, onExcluir }: MetaCardProps)
     100
   );
   const concluida = percentual >= 100;
+
+  // NOVO: dados do prazo
+  const infoPrazo = meta.prazo ? calcularPrazo(meta.prazo) : null;
+  const faltante = Math.max(meta.valor_alvo - meta.valor_atual, 0);
+  const valorMensal =
+    infoPrazo && !infoPrazo.vencida ? faltante / infoPrazo.meses : 0;
 
   async function handleAporte(novoValorAtual: number) {
     const erro = await onAporte(novoValorAtual);
@@ -72,6 +93,20 @@ export function MetaCard({ meta, onAporte, onEditar, onExcluir }: MetaCardProps)
         <p className="mt-1 text-xs font-medium text-emerald-700">
           Meta superada em {formatarMoeda(meta.valor_atual - meta.valor_alvo)}
         </p>
+      )}
+
+      {/* NOVO: informações do prazo */}
+      {infoPrazo && !concluida && (
+        infoPrazo.vencida ? (
+          <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+            ⚠️ Prazo vencido. Faltam {formatarMoeda(faltante)} para concluir.
+          </p>
+        ) : (
+          <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
+            {infoPrazo.meses} {infoPrazo.meses === 1 ? "mês restante" : "meses restantes"} ·
+            guarde <strong className="text-slate-900">{formatarMoeda(valorMensal)}</strong>/mês
+          </p>
+        )
       )}
 
       {mostrarAporte ? (
