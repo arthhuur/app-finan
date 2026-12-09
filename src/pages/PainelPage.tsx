@@ -3,8 +3,17 @@ import { FormMeta } from "../components/FormMeta";
 import { MetaCard } from "../components/MetaCard";
 import { ConfirmDialog } from "../components/ConfirmDialog";
 import { EstadoVazio } from "../components/EstadoVazio";
+import { ResumoMetas } from "../components/ResumoMetas";
 import { useMetas } from "../hooks/useMetas";
 import type { Meta, NovaMeta } from "../types/meta";
+
+// (b) NOVO: saudação conforme o horário
+function saudacao() {
+  const h = new Date().getHours();
+  if (h < 12) return "Bom dia";
+  if (h < 18) return "Boa tarde";
+  return "Boa noite";
+}
 
 export default function PainelPage() {
   const {
@@ -68,17 +77,28 @@ export default function PainelPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold text-slate-900">Metas</h1>
+      {/* (c) NOVO: cabeçalho com saudação */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">{saudacao()}! 👋</h1>
+          <p className="text-sm text-slate-500">Acompanhe o progresso das suas metas.</p>
+        </div>
         {!mostrarForm && metas.length > 0 && (
           <button
             onClick={abrirNova}
-            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
           >
-            Nova meta
+            + Nova meta
           </button>
         )}
       </div>
+
+      {/* (c) NOVO: resumo e título da lista */}
+      {!carregando && !erro && metas.length > 0 && <ResumoMetas metas={metas} />}
+
+      {!carregando && !erro && metas.length > 0 && (
+        <h2 className="text-lg font-semibold text-slate-900">Minhas metas</h2>
+      )}
 
       {mostrarForm && (
         <div className="max-w-md">

@@ -40,12 +40,23 @@ export function useMetas() {
   }
 
   async function registrarAporte(id: string, novoValorAtual: number): Promise<string | null> {
+    const meta = metas.find((m) => m.id === id);
+    if (!meta) return "Meta não encontrada.";
+
+    const valorAporte = Number((novoValorAtual - meta.valor_atual).toFixed(2));
+
     const { error } = await supabase
       .from("metas")
       .update({ valor_atual: novoValorAtual })
       .eq("id", id);
     if (error) return error.message;
+
+    const { error: erroHistorico } = await supabase
+      .from("aportes")
+      .insert({ meta_id: id, valor: valorAporte });
+
     await buscarMetas();
+    if (erroHistorico) return `Aporte salvo, mas não entrou no histórico: ${erroHistorico.message}`;
     return null;
   }
 
@@ -56,7 +67,6 @@ export function useMetas() {
     return null;
   }
 
-  // ALTERADO: .select() + verificação de linhas excluídas
   async function excluirMeta(id: string): Promise<string | null> {
     const { data, error } = await supabase
       .from("metas")

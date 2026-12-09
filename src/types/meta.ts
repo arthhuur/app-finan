@@ -15,3 +15,11 @@ export type NovaMeta = {
   valor_atual: number;
   prazo: string | null;
 };
+export type Aporte = {
+  id: string;
+  meta_id: string;
+  user_id: string;
+  valor: number;
+  created_at: string;
+};
+
