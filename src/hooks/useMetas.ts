@@ -60,6 +60,13 @@ export function useMetas() {
     return null;
   }
 
+  async function excluirAporte(aporteId: string): Promise<string | null> {
+    const { error } = await supabase.rpc("excluir_aporte", { p_aporte_id: aporteId });
+    if (error) return error.message;
+    await buscarMetas();
+    return null;
+  }
+
   async function editarMeta(id: string, dados: NovaMeta): Promise<string | null> {
     const { error } = await supabase.from("metas").update(dados).eq("id", id);
     if (error) return error.message;
@@ -89,5 +96,6 @@ export function useMetas() {
     editarMeta,
     excluirMeta,
     registrarAporte,
+    excluirAporte,
   };
 }

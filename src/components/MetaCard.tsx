@@ -6,6 +6,7 @@ import type { Meta } from "../types/meta";
 type MetaCardProps = {
   meta: Meta;
   onAporte: (novoValorAtual: number) => Promise<string | null>;
+  onExcluirAporte: (aporteId: string) => Promise<string | null>;
   onEditar: () => void;
   onExcluir: () => void;
 };
@@ -30,7 +31,7 @@ function calcularPrazo(prazo: string) {
   return { vencida: false, meses: Math.max(meses, 1) };
 }
 
-export function MetaCard({ meta, onAporte, onEditar, onExcluir }: MetaCardProps) {
+export function MetaCard({ meta, onAporte, onExcluirAporte, onEditar, onExcluir }: MetaCardProps) {
   const [mostrarAporte, setMostrarAporte] = useState(false);
   const [mostrarHistorico, setMostrarHistorico] = useState(false);
 
@@ -152,7 +153,11 @@ export function MetaCard({ meta, onAporte, onEditar, onExcluir }: MetaCardProps)
         )}
 
         {mostrarHistorico && (
-          <HistoricoAportes key={meta.valor_atual} metaId={meta.id} />
+          <HistoricoAportes
+            key={meta.valor_atual}
+            metaId={meta.id}
+            onExcluirAporte={onExcluirAporte}
+          />
         )}
 
         <div className="mt-3 flex items-center justify-between text-xs">

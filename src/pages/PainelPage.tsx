@@ -7,7 +7,6 @@ import { ResumoMetas } from "../components/ResumoMetas";
 import { useMetas } from "../hooks/useMetas";
 import type { Meta, NovaMeta } from "../types/meta";
 
-// (b) NOVO: saudação conforme o horário
 function saudacao() {
   const h = new Date().getHours();
   if (h < 12) return "Bom dia";
@@ -24,6 +23,7 @@ export default function PainelPage() {
     editarMeta,
     excluirMeta,
     registrarAporte,
+    excluirAporte,
   } = useMetas();
   const [mostrarForm, setMostrarForm] = useState(false);
   const [metaEditando, setMetaEditando] = useState<Meta | null>(null);
@@ -77,7 +77,6 @@ export default function PainelPage() {
 
   return (
     <div className="space-y-6">
-      {/* (c) NOVO: cabeçalho com saudação */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">{saudacao()}! 👋</h1>
@@ -93,7 +92,6 @@ export default function PainelPage() {
         )}
       </div>
 
-      {/* (c) NOVO: resumo e título da lista */}
       {!carregando && !erro && metas.length > 0 && <ResumoMetas metas={metas} />}
 
       {!carregando && !erro && metas.length > 0 && (
@@ -130,6 +128,7 @@ export default function PainelPage() {
               key={meta.id}
               meta={meta}
               onAporte={(novoValor) => registrarAporte(meta.id, novoValor)}
+              onExcluirAporte={excluirAporte}
               onEditar={() => abrirEdicao(meta)}
               onExcluir={() => abrirConfirmacaoExclusao(meta)}
             />

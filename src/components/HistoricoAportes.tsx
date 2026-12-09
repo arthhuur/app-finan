@@ -14,10 +14,17 @@ const formatarDataHora = (data: string) =>
     minute: "2-digit",
   });
 
-export function HistoricoAportes({ metaId }: { metaId: string }) {
+type HistoricoAportesProps = {
+  metaId: string;
+  onExcluirAporte: (aporteId: string) => Promise<string | null>;
+};
+
+export function HistoricoAportes({ metaId, onExcluirAporte }: HistoricoAportesProps) {
   const [aportes, setAportes] = useState<Aporte[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [confirmandoId, setConfirmandoId] = useState<string | null>(null);
+  const [excluindoId, setExcluindoId] = useState<string | null>(null);
 
   useEffect(() => {
     let ativo = true;
@@ -37,6 +44,18 @@ export function HistoricoAportes({ metaId }: { metaId: string }) {
     };
   }, [metaId]);
 
+  async function handleExcluir(id: string) {
+    setExcluindoId(id);
+    const erroExclusao = await onExcluirAporte(id);
+    setExcluindoId(null);
+    setConfirmandoId(null);
+    if (erroExclusao) {
+      setErro(erroExclusao);
+      return;
+    }
+    setAportes((lista) => lista.filter((a) => a.id !== id));
+  }
+
   if (carregando) return <p className="mt-3 text-xs text-slate-500">Carregando histórico...</p>;
   if (erro) return <p className="mt-3 text-xs text-red-600">Erro: {erro}</p>;
   if (aportes.length === 0)
@@ -45,12 +64,45 @@ export function HistoricoAportes({ metaId }: { metaId: string }) {
   return (
     <ul className="mt-3 max-h-40 divide-y divide-slate-100 overflow-y-auto rounded-lg bg-slate-50 px-3">
       {aportes.map((a) => (
-        <li key={a.id} className="flex justify-between py-2 text-xs">
+        <li key={a.id} className="flex items-center justify-between gap-2 py-2 text-xs">
           <span className="text-slate-500">{formatarDataHora(a.created_at)}</span>
-          <span className={`font-semibold ${a.valor >= 0 ? "text-emerald-700" : "text-red-600"}`}>
-            {a.valor >= 0 ? "+" : ""}
-            {formatarMoeda(a.valor)}
-          </span>
+
+          {confirmandoId === a.id ? (
+            <span className="flex items-center gap-2">
+              <span className="text-slate-600">Excluir?</span>
+              <button
+                type="button"
+                disabled={excluindoId === a.id}
+                onClick={() => handleExcluir(a.id)}
+                className="font-semibold text-red-600 hover:underline disabled:opacity-50"
+              >
+                {excluindoId === a.id ? "..." : "Sim"}
+              </button>
+              <button
+                type="button"
+                disabled={excluindoId === a.id}
+                onClick={() => setConfirmandoId(null)}
+                className="text-slate-500 hover:underline"
+              >
+                Não
+              </button>
+            </span>
+          ) : (
+            <span className="flex items-center gap-3">
+              <span className={`font-semibold ${a.valor >= 0 ? "text-emerald-700" : "text-red-600"}`}>
+                {a.valor >= 0 ? "+" : ""}
+                {formatarMoeda(a.valor)}
+              </span>
+              <button
+                type="button"
+                onClick={() => setConfirmandoId(a.id)}
+                title="Excluir aporte"
+                className="text-slate-400 hover:text-red-600"
+              >
+                ✕
+              </button>
+            </span>
+          )}
         </li>
       ))}
     </ul>
