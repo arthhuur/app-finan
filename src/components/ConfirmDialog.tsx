@@ -1,8 +1,11 @@
+import { useEffect } from "react";
+
 type ConfirmDialogProps = {
   aberto: boolean;
   titulo: string;
   mensagem: string;
   textoConfirmar?: string;
+  textoCarregando?: string;
   carregando?: boolean;
   onConfirmar: () => void;
   onCancelar: () => void;
@@ -13,10 +16,22 @@ export function ConfirmDialog({
   titulo,
   mensagem,
   textoConfirmar = "Confirmar",
+  textoCarregando = "Aguarde...",
   carregando = false,
   onConfirmar,
   onCancelar,
 }: ConfirmDialogProps) {
+  useEffect(() => {
+    if (!aberto) return;
+
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape" && !carregando) onCancelar();
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [aberto, carregando, onCancelar]);
+
   if (!aberto) return null;
 
   return (
@@ -48,7 +63,7 @@ export function ConfirmDialog({
             disabled={carregando}
             className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
           >
-            {carregando ? "Excluindo..." : textoConfirmar}
+            {carregando ? textoCarregando : textoConfirmar}
           </button>
         </div>
       </div>

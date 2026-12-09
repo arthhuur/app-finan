@@ -38,7 +38,8 @@ export function useMetas() {
     await buscarMetas();
     return null;
   }
-    async function registrarAporte(id: string, novoValorAtual: number): Promise<string | null> {
+
+  async function registrarAporte(id: string, novoValorAtual: number): Promise<string | null> {
     const { error } = await supabase
       .from("metas")
       .update({ valor_atual: novoValorAtual })
@@ -47,20 +48,28 @@ export function useMetas() {
     await buscarMetas();
     return null;
   }
-      async function editarMeta(id: string, dados: NovaMeta): Promise<string | null> {
+
+  async function editarMeta(id: string, dados: NovaMeta): Promise<string | null> {
     const { error } = await supabase.from("metas").update(dados).eq("id", id);
     if (error) return error.message;
     await buscarMetas();
     return null;
   }
 
+  // ALTERADO: .select() + verificação de linhas excluídas
   async function excluirMeta(id: string): Promise<string | null> {
-    const { error } = await supabase.from("metas").delete().eq("id", id);
+    const { data, error } = await supabase
+      .from("metas")
+      .delete()
+      .eq("id", id)
+      .select();
+
     if (error) return error.message;
+    if (!data || data.length === 0) return "Meta não encontrada ou sem permissão.";
+
     await buscarMetas();
     return null;
   }
-
 
   return {
     metas,
@@ -71,5 +80,4 @@ export function useMetas() {
     excluirMeta,
     registrarAporte,
   };
-
 }
