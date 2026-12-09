@@ -28,9 +28,12 @@ export default function RecuperarSenhaPage() {
         <div className="w-full max-w-sm rounded-xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200">
           <h1 className="text-xl font-semibold text-slate-900">Confira seu e-mail</h1>
           <p className="mt-3 text-sm text-slate-600">
-            Se existir uma conta com <strong className="break-all text-slate-900">{email}</strong>,
-            enviamos um link para redefinir sua senha.
-          </p>
+            Se o e-mail <strong className="break-all text-slate-900">{email}</strong> estiver cadastrado,
+            você receberá um link para redefinir sua senha em alguns minutos.
+        </p>
+            <p className="mt-2 text-xs text-slate-500">
+            Não recebeu? Verifique a pasta de spam ou tente novamente.
+        </p>
           <Link
             to="/login"
             className="mt-6 inline-block rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
