@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { entrar } from '../services/authService'
+import { CampoSenha } from '../components/CampoSenha'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -27,9 +28,7 @@ export default function LoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
         <h1 className="text-xl font-semibold text-slate-900">Entrar</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Acesse suas metas financeiras.
-        </p>
+        <p className="mt-1 text-sm text-slate-500">Acesse suas metas financeiras.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block">
@@ -46,14 +45,7 @@ export default function LoginPage() {
 
           <label className="block">
             <span className="text-sm font-medium text-slate-700">Senha</span>
-            <input
-              type="password"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              required
-              autoComplete="current-password"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
-            />
+            <CampoSenha value={senha} onChange={setSenha} autoComplete="current-password" />
           </label>
 
           <div className="text-right">

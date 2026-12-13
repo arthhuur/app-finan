@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { redefinirSenha, sair } from '../services/authService'
+import { CampoSenha } from '../components/CampoSenha'
 
 export default function RedefinirSenhaPage() {
   const navigate = useNavigate()
@@ -38,35 +39,17 @@ export default function RedefinirSenhaPage() {
     <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
         <h1 className="text-xl font-semibold text-slate-900">Nova senha</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Escolha uma senha com pelo menos 8 caracteres.
-        </p>
+        <p className="mt-1 text-sm text-slate-500">Escolha uma senha com pelo menos 8 caracteres.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block">
             <span className="text-sm font-medium text-slate-700">Nova senha</span>
-            <input
-              type="password"
-              value={novaSenha}
-              onChange={(e) => setNovaSenha(e.target.value)}
-              required
-              minLength={8}
-              autoComplete="new-password"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
-            />
+            <CampoSenha value={novaSenha} onChange={setNovaSenha} minLength={8} autoComplete="new-password" />
           </label>
 
           <label className="block">
             <span className="text-sm font-medium text-slate-700">Confirmar nova senha</span>
-            <input
-              type="password"
-              value={confirmacao}
-              onChange={(e) => setConfirmacao(e.target.value)}
-              required
-              minLength={8}
-              autoComplete="new-password"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
-            />
+            <CampoSenha value={confirmacao} onChange={setConfirmacao} minLength={8} autoComplete="new-password" />
           </label>
 
           {erro && (

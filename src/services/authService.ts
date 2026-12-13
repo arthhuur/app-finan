@@ -18,14 +18,20 @@ function traduzirErro(mensagem: string): string {
 }
 
 export async function cadastrar(email: string, senha: string) {
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password: senha,
     options: {
       emailRedirectTo: `${window.location.origin}/login`,
     },
   })
+
   if (error) throw new Error(traduzirErro(error.message))
+
+  // E-mail já cadastrado: o Supabase devolve um usuário sem identidades e não dá erro
+  if (data.user && data.user.identities?.length === 0) {
+    throw new Error('Já existe uma conta com este e-mail. Faça login ou recupere sua senha.')
+  }
 }
 
 export async function entrar(email: string, senha: string) {

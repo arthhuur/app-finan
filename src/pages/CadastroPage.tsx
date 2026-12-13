@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { cadastrar } from '../services/authService'
+import { CampoSenha } from '../components/CampoSenha'
 
 export default function CadastroPage() {
   const [email, setEmail] = useState('')
@@ -54,9 +55,7 @@ export default function CadastroPage() {
     <main className="flex min-h-screen items-center justify-center bg-slate-50 p-4">
       <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
         <h1 className="text-xl font-semibold text-slate-900">Criar conta</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          Comece a acompanhar suas metas financeiras.
-        </p>
+        <p className="mt-1 text-sm text-slate-500">Comece a acompanhar suas metas financeiras.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <label className="block">
@@ -72,18 +71,8 @@ export default function CadastroPage() {
           </label>
 
           <label className="block">
-            <span className="text-sm font-medium text-slate-700">
-              Senha (mínimo 8 caracteres)
-            </span>
-            <input
-              type="password"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-              required
-              minLength={8}
-              autoComplete="new-password"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-teal-500 focus:outline-none"
-            />
+            <span className="text-sm font-medium text-slate-700">Senha (mínimo 8 caracteres)</span>
+            <CampoSenha value={senha} onChange={setSenha} minLength={8} autoComplete="new-password" />
           </label>
 
           {erro && (
