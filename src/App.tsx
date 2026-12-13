@@ -4,9 +4,9 @@ import LoginPage from "./pages/LoginPage";
 import PainelPage from "./pages/PainelPage";
 import { RotaProtegida } from "./routes/RotaProtegida";
 import { DashboardLayout } from "./layouts/DashboardLayout";
-import RecuperarSenhaPage from './pages/RecuperarSenhaPage'
-import RedefinirSenhaPage from './pages/RedefinirSenhaPage'
-import { BotaoTema } from './components/BotaoTema'
+import RecuperarSenhaPage from "./pages/RecuperarSenhaPage";
+import RedefinirSenhaPage from "./pages/RedefinirSenhaPage";
+import { BotaoTema } from "./components/BotaoTema";
 
 export default function App() {
   return (
@@ -28,6 +28,7 @@ export default function App() {
             </RotaProtegida>
           }
         />
+        <Route path="*" element={<Navigate to="/painel" replace />} />
       </Routes>
     </BrowserRouter>
   );
