@@ -6,10 +6,12 @@ import { RotaProtegida } from "./routes/RotaProtegida";
 import { DashboardLayout } from "./layouts/DashboardLayout";
 import RecuperarSenhaPage from './pages/RecuperarSenhaPage'
 import RedefinirSenhaPage from './pages/RedefinirSenhaPage'
+import { BotaoTema } from './components/BotaoTema'
 
 export default function App() {
   return (
     <BrowserRouter>
+      <BotaoTema />
       <Routes>
         <Route path="/" element={<Navigate to="/painel" replace />} />
         <Route path="/login" element={<LoginPage />} />

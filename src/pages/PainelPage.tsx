@@ -79,13 +79,13 @@ export default function PainelPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">{saudacao()}! 👋</h1>
-          <p className="text-sm text-slate-500">Acompanhe o progresso das suas metas.</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{saudacao()}! 👋</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Acompanhe o progresso das suas metas.</p>
         </div>
         {!mostrarForm && metas.length > 0 && (
           <button
             onClick={abrirNova}
-            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
+            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-600"
           >
             + Nova meta
           </button>
@@ -95,7 +95,7 @@ export default function PainelPage() {
       {!carregando && !erro && metas.length > 0 && <ResumoMetas metas={metas} />}
 
       {!carregando && !erro && metas.length > 0 && (
-        <h2 className="text-lg font-semibold text-slate-900">Minhas metas</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Minhas metas</h2>
       )}
 
       {mostrarForm && (
@@ -109,12 +109,12 @@ export default function PainelPage() {
         </div>
       )}
 
-      {erroExclusao && <p className="text-sm text-red-600">{erroExclusao}</p>}
+      {erroExclusao && <p className="text-sm text-red-600 dark:text-red-400">{erroExclusao}</p>}
 
-      {carregando && <p className="text-slate-500">Carregando metas...</p>}
+      {carregando && <p className="text-slate-500 dark:text-slate-400">Carregando metas...</p>}
 
       {!carregando && erro && (
-        <p className="text-red-600">Erro ao carregar metas: {erro}</p>
+        <p className="text-red-600 dark:text-red-400">Erro ao carregar metas: {erro}</p>
       )}
 
       {!carregando && !erro && metas.length === 0 && !mostrarForm && (

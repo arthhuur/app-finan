@@ -56,25 +56,26 @@ export function HistoricoAportes({ metaId, onExcluirAporte }: HistoricoAportesPr
     setAportes((lista) => lista.filter((a) => a.id !== id));
   }
 
-  if (carregando) return <p className="mt-3 text-xs text-slate-500">Carregando histórico...</p>;
-  if (erro) return <p className="mt-3 text-xs text-red-600">Erro: {erro}</p>;
+  if (carregando)
+    return <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Carregando histórico...</p>;
+  if (erro) return <p className="mt-3 text-xs text-red-600 dark:text-red-400">Erro: {erro}</p>;
   if (aportes.length === 0)
-    return <p className="mt-3 text-xs text-slate-500">Nenhum aporte registrado ainda.</p>;
+    return <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Nenhum aporte registrado ainda.</p>;
 
   return (
-    <ul className="mt-3 max-h-40 divide-y divide-slate-100 overflow-y-auto rounded-lg bg-slate-50 px-3">
+    <ul className="mt-3 max-h-40 divide-y divide-slate-100 overflow-y-auto rounded-lg bg-slate-50 px-3 dark:divide-slate-700 dark:bg-slate-800">
       {aportes.map((a) => (
         <li key={a.id} className="flex items-center justify-between gap-2 py-2 text-xs">
-          <span className="text-slate-500">{formatarDataHora(a.created_at)}</span>
+          <span className="text-slate-500 dark:text-slate-400">{formatarDataHora(a.created_at)}</span>
 
           {confirmandoId === a.id ? (
             <span className="flex items-center gap-2">
-              <span className="text-slate-600">Excluir?</span>
+              <span className="text-slate-600 dark:text-slate-300">Excluir?</span>
               <button
                 type="button"
                 disabled={excluindoId === a.id}
                 onClick={() => handleExcluir(a.id)}
-                className="font-semibold text-red-600 hover:underline disabled:opacity-50"
+                className="font-semibold text-red-600 hover:underline disabled:opacity-50 dark:text-red-400"
               >
                 {excluindoId === a.id ? "..." : "Sim"}
               </button>
@@ -82,14 +83,20 @@ export function HistoricoAportes({ metaId, onExcluirAporte }: HistoricoAportesPr
                 type="button"
                 disabled={excluindoId === a.id}
                 onClick={() => setConfirmandoId(null)}
-                className="text-slate-500 hover:underline"
+                className="text-slate-500 hover:underline dark:text-slate-400"
               >
                 Não
               </button>
             </span>
           ) : (
             <span className="flex items-center gap-3">
-              <span className={`font-semibold ${a.valor >= 0 ? "text-emerald-700" : "text-red-600"}`}>
+              <span
+                className={`font-semibold ${
+                  a.valor >= 0
+                    ? "text-emerald-700 dark:text-emerald-400"
+                    : "text-red-600 dark:text-red-400"
+                }`}
+              >
                 {a.valor >= 0 ? "+" : ""}
                 {formatarMoeda(a.valor)}
               </span>
@@ -97,7 +104,7 @@ export function HistoricoAportes({ metaId, onExcluirAporte }: HistoricoAportesPr
                 type="button"
                 onClick={() => setConfirmandoId(a.id)}
                 title="Excluir aporte"
-                className="text-slate-400 hover:text-red-600"
+                className="text-slate-400 hover:text-red-600 dark:text-slate-500 dark:hover:text-red-400"
               >
                 ✕
               </button>

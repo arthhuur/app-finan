@@ -9,8 +9,8 @@ const itensMenu = [{ to: "/painel", label: "Visão geral" }];
 
 export function DashboardLayout({ children }: DashboardLayoutProps) {
   return (
-    <div className="flex min-h-screen bg-slate-50">
-      <aside className="hidden w-60 shrink-0 bg-slate-900 p-6 md:block">
+    <div className="flex min-h-screen bg-slate-50 transition-colors dark:bg-slate-950">
+      <aside className="hidden w-60 shrink-0 bg-slate-900 p-6 md:block dark:border-r dark:border-slate-800">
         <p className="text-xl font-bold text-teal-400">Finan</p>
 
         <nav className="mt-8 flex flex-col gap-1">

@@ -1,10 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>finan</title>
+    <title>Finan</title>
+    <script>
+      const tema = localStorage.getItem('tema');
+      const prefereEscuro = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (tema === 'escuro' || (!tema && prefereEscuro)) {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
