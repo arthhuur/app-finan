@@ -1,2 +1,12 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Campos preenchidos automaticamente pelo navegador no modo escuro */
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:hover,
+.dark input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #1e293b inset; /* slate-800 */
+  -webkit-text-fill-color: #f1f5f9; /* slate-100 */
+  caret-color: #f1f5f9;
+  transition: background-color 9999s ease-in-out 0s;
+}
