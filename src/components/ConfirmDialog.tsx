@@ -7,6 +7,8 @@ type ConfirmDialogProps = {
   textoConfirmar?: string;
   textoCarregando?: string;
   carregando?: boolean;
+  textoSecundario?: string;
+  onSecundario?: () => void;
   onConfirmar: () => void;
   onCancelar: () => void;
 };
@@ -18,16 +20,16 @@ export function ConfirmDialog({
   textoConfirmar = "Confirmar",
   textoCarregando = "Aguarde...",
   carregando = false,
+  textoSecundario,
+  onSecundario,
   onConfirmar,
   onCancelar,
 }: ConfirmDialogProps) {
   useEffect(() => {
     if (!aberto) return;
-
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape" && !carregando) onCancelar();
     }
-
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [aberto, carregando, onCancelar]);
@@ -48,7 +50,7 @@ export function ConfirmDialog({
         <h2 className="font-semibold text-slate-900 dark:text-slate-100">{titulo}</h2>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{mensagem}</p>
 
-        <div className="mt-5 flex justify-end gap-2">
+        <div className="mt-5 flex flex-wrap justify-end gap-2">
           <button
             type="button"
             onClick={onCancelar}
@@ -57,6 +59,16 @@ export function ConfirmDialog({
           >
             Cancelar
           </button>
+          {textoSecundario && onSecundario && (
+            <button
+              type="button"
+              onClick={onSecundario}
+              disabled={carregando}
+              className="rounded-lg border border-red-500 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50 dark:text-red-400 dark:hover:bg-red-500/10"
+            >
+              {textoSecundario}
+            </button>
+          )}
           <button
             type="button"
             onClick={onConfirmar}

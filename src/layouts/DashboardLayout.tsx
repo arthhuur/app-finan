@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
+import { Home, Target, Plus, LogOut } from "lucide-react";
 import { supabase } from "../lib/supabase";
-import { SecoesProvider, useSecoes, iconeSecao } from "../contexts/SecoesContext";
+import { SecoesProvider, useSecoes, IconeSecao } from "../contexts/SecoesContext";
 
 function itemCls(ativo: boolean) {
-  return `flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium transition ${
+  return `flex w-full items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 text-left text-sm font-medium transition ${
     ativo
       ? "bg-teal-600 text-white dark:bg-teal-500"
       : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -26,7 +27,7 @@ function Navegacao() {
 
       <nav className="flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
         <button className={itemCls(aba === "visao")} onClick={() => setAba("visao")}>
-          🏠 Visão geral
+          <Home className="h-4 w-4" /> Visão geral
         </button>
 
         <p className="mt-4 hidden px-3 text-xs font-semibold uppercase tracking-wide text-slate-400 md:block dark:text-slate-500">
@@ -34,23 +35,26 @@ function Navegacao() {
         </p>
 
         <button className={itemCls(aba === "metas")} onClick={() => setAba("metas")}>
-          🎯 Metas
+          <Target className="h-4 w-4" /> Metas
         </button>
         {secoes.map((s) => (
           <button key={s.id} className={itemCls(aba === s.id)} onClick={() => setAba(s.id)}>
-            {iconeSecao(s.tipo)} <span className="truncate">{s.nome}</span>
+            <IconeSecao tipo={s.tipo} /> <span className="truncate">{s.nome}</span>
           </button>
         ))}
         <button
           onClick={() => setAba("nova")}
-          className="mt-1 whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-3 py-2 text-left text-sm text-slate-600 hover:border-teal-500 hover:text-teal-600 dark:border-slate-600 dark:text-slate-300"
+          className="mt-1 flex items-center gap-2 whitespace-nowrap rounded-lg border border-dashed border-slate-400 px-3 py-2 text-left text-sm text-slate-600 hover:border-teal-500 hover:text-teal-600 dark:border-slate-600 dark:text-slate-300"
         >
-          + Nova seção
+          <Plus className="h-4 w-4" /> Nova seção
         </button>
       </nav>
 
-      <button onClick={sair} className="mt-auto hidden pt-6 text-left text-sm text-slate-500 hover:text-red-500 md:block dark:text-slate-400">
-        Sair
+      <button
+        onClick={sair}
+        className="mt-auto hidden items-center gap-2 pt-6 text-left text-sm text-slate-500 hover:text-red-500 md:flex dark:text-slate-400"
+      >
+        <LogOut className="h-4 w-4" /> Sair
       </button>
     </aside>
   );

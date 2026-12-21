@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { Receipt, TrendingUp } from "lucide-react";
 import {
   type Secao,
   type TipoSecao,
@@ -18,7 +19,7 @@ interface SecoesCtx {
   secaoAtiva: Secao | null;
   erro: string | null;
   adicionar: (nome: string, tipo: TipoSecao) => Promise<void>;
-  renomear: (s: Secao) => Promise<void>;
+  renomear: (s: Secao, nome: string) => Promise<void>;
   remover: (s: Secao) => Promise<void>;
 }
 
@@ -46,23 +47,23 @@ export function SecoesProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  async function renomear(s: Secao) {
-    const nome = window.prompt("Novo nome da seção:", s.nome);
-    if (!nome?.trim()) return;
+  async function renomear(s: Secao, nome: string) {
+    if (!nome.trim()) return;
     try {
       await renomearSecao(s.id, nome);
       setSecoes((a) => a.map((x) => (x.id === s.id ? { ...x, nome: nome.trim() } : x)));
+      setErro(null);
     } catch (e: any) {
       setErro(e?.message ?? "Erro ao renomear");
     }
   }
 
   async function remover(s: Secao) {
-    if (!window.confirm(`Excluir a seção "${s.nome}" e todos os itens dela?`)) return;
     try {
       await excluirSecao(s.id);
       setSecoes((a) => a.filter((x) => x.id !== s.id));
       setAba("visao");
+      setErro(null);
     } catch (e: any) {
       setErro(e?.message ?? "Erro ao excluir");
     }
@@ -83,4 +84,7 @@ export function useSecoes() {
   return c;
 }
 
-export const iconeSecao = (tipo: TipoSecao) => (tipo === "contas" ? "🧾" : "📈");
+export function IconeSecao({ tipo, className = "h-4 w-4" }: { tipo: TipoSecao; className?: string }) {
+  const Icone = tipo === "contas" ? Receipt : TrendingUp;
+  return <Icone className={className} />;
+}

@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from "react";
+import { Target, Plus, ArrowRight, Pencil, Trash2 } from "lucide-react";
 import { FormMeta } from "../components/FormMeta";
 import { MetaCard } from "../components/MetaCard";
 import { ConfirmDialog } from "../components/ConfirmDialog";
+import { InputDialog } from "../components/InputDialog";
 import { EstadoVazio } from "../components/EstadoVazio";
 import { ResumoMetas } from "../components/ResumoMetas";
 import { SecaoContas } from "../components/SecaoContas";
 import { useMetas } from "../hooks/useMetas";
-import { useSecoes, iconeSecao } from "../contexts/SecoesContext";
+import { useSecoes, IconeSecao } from "../contexts/SecoesContext";
 import type { Meta, NovaMeta } from "../types/meta";
 import type { TipoSecao } from "../services/secoesService";
 
@@ -22,6 +24,7 @@ const inputCls =
 const cardAtalho =
   "flex h-28 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-teal-500 dark:border-slate-800 dark:bg-slate-900";
 const titulo = "text-lg font-semibold text-slate-900 dark:text-slate-100";
+const iconeAtalho = "h-6 w-6 text-teal-600 dark:text-teal-400";
 
 export default function PainelPage() {
   const { secoes, aba, setAba, secaoAtiva, erro: erroSecao, adicionar, renomear, remover } = useSecoes();
@@ -36,9 +39,30 @@ export default function PainelPage() {
   const [nomeSecao, setNomeSecao] = useState("Contas");
   const [tipoSecao, setTipoSecao] = useState<TipoSecao>("contas");
 
+  // modais de seção
+  const [renomeando, setRenomeando] = useState(false);
+  const [excluindoSecao, setExcluindoSecao] = useState(false);
+  const [processandoSecao, setProcessandoSecao] = useState(false);
+
   async function salvarSecao(e: FormEvent) {
     e.preventDefault();
     if (nomeSecao.trim()) await adicionar(nomeSecao, tipoSecao);
+  }
+
+  async function confirmarRenomear(nome: string) {
+    if (!secaoAtiva) return;
+    setProcessandoSecao(true);
+    await renomear(secaoAtiva, nome);
+    setProcessandoSecao(false);
+    setRenomeando(false);
+  }
+
+  async function confirmarExcluirSecao() {
+    if (!secaoAtiva) return;
+    setProcessandoSecao(true);
+    await remover(secaoAtiva);
+    setProcessandoSecao(false);
+    setExcluindoSecao(false);
   }
 
   function abrirNova() {
@@ -75,7 +99,7 @@ export default function PainelPage() {
       {aba === "visao" && (
         <>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{saudacao()}! 👋</h1>
+            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{saudacao()}!</h1>
             <p className="text-sm text-slate-500 dark:text-slate-400">Seu resumo financeiro em um só lugar.</p>
           </div>
 
@@ -83,19 +107,19 @@ export default function PainelPage() {
             <h2 className={titulo}>Acesso rápido</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               <button className={cardAtalho} onClick={() => setAba("metas")}>
-                <span className="text-2xl">🎯</span>
+                <Target className={iconeAtalho} />
                 <span className="text-sm font-medium text-slate-800 dark:text-slate-200">
                   Metas <span className="text-slate-500 dark:text-slate-400">({metas.length})</span>
                 </span>
               </button>
               {secoes.map((s) => (
                 <button key={s.id} className={cardAtalho} onClick={() => setAba(s.id)}>
-                  <span className="text-2xl">{iconeSecao(s.tipo)}</span>
+                  <IconeSecao tipo={s.tipo} className={iconeAtalho} />
                   <span className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">{s.nome}</span>
                 </button>
               ))}
               <button className={`${cardAtalho} border-dashed`} onClick={() => setAba("nova")}>
-                <span className="text-2xl text-teal-500">＋</span>
+                <Plus className={iconeAtalho} />
                 <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Nova seção</span>
               </button>
             </div>
@@ -104,8 +128,11 @@ export default function PainelPage() {
           <section className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className={titulo}>Metas</h2>
-              <button onClick={() => setAba("metas")} className="text-sm text-teal-600 hover:underline dark:text-teal-400">
-                Ver todas →
+              <button
+                onClick={() => setAba("metas")}
+                className="flex items-center gap-1 text-sm text-teal-600 hover:underline dark:text-teal-400"
+              >
+                Ver todas <ArrowRight className="h-4 w-4" />
               </button>
             </div>
             {carregando && <p className="text-sm text-slate-500 dark:text-slate-400">Carregando...</p>}
@@ -121,10 +148,15 @@ export default function PainelPage() {
       {aba === "metas" && (
         <>
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">🎯 Metas</h1>
+            <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-slate-100">
+              <Target className="h-6 w-6 text-teal-600 dark:text-teal-400" /> Metas
+            </h1>
             {!mostrarForm && metas.length > 0 && (
-              <button onClick={abrirNova} className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-600">
-                + Nova meta
+              <button
+                onClick={abrirNova}
+                className="flex items-center gap-1 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700 dark:bg-teal-500 dark:hover:bg-teal-600"
+              >
+                <Plus className="h-4 w-4" /> Nova meta
               </button>
             )}
           </div>
@@ -174,8 +206,8 @@ export default function PainelPage() {
                   setNomeSecao(t === "contas" ? "Contas" : "Investimentos");
                 }}
               >
-                <option value="contas">🧾 Contas a pagar</option>
-                <option value="investimentos">📈 Investimentos</option>
+                <option value="contas">Contas a pagar</option>
+                <option value="investimentos">Investimentos</option>
               </select>
             </label>
             <label className="flex flex-col text-sm text-slate-600 dark:text-slate-300">
@@ -194,12 +226,17 @@ export default function PainelPage() {
       {secaoAtiva && (
         <>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
-              {iconeSecao(secaoAtiva.tipo)} {secaoAtiva.nome}
+            <h1 className="flex items-center gap-2 text-2xl font-bold text-slate-900 dark:text-slate-100">
+              <IconeSecao tipo={secaoAtiva.tipo} className="h-6 w-6 text-teal-600 dark:text-teal-400" />
+              {secaoAtiva.nome}
             </h1>
-            <div className="flex gap-3 text-sm">
-              <button onClick={() => renomear(secaoAtiva)} className="text-slate-500 hover:text-teal-500 dark:text-slate-400">Renomear</button>
-              <button onClick={() => remover(secaoAtiva)} className="text-red-500 hover:text-red-400">Excluir seção</button>
+            <div className="flex gap-4 text-sm">
+              <button onClick={() => setRenomeando(true)} className="flex items-center gap-1 text-slate-500 hover:text-teal-500 dark:text-slate-400">
+                <Pencil className="h-4 w-4" /> Renomear
+              </button>
+              <button onClick={() => setExcluindoSecao(true)} className="flex items-center gap-1 text-red-500 hover:text-red-400">
+                <Trash2 className="h-4 w-4" /> Excluir seção
+              </button>
             </div>
           </div>
           {secaoAtiva.tipo === "contas" ? (
@@ -220,6 +257,26 @@ export default function PainelPage() {
         carregando={excluindo}
         onConfirmar={confirmarExclusao}
         onCancelar={() => !excluindo && setMetaParaExcluir(null)}
+      />
+
+      <InputDialog
+        aberto={renomeando}
+        titulo="Renomear seção"
+        label="Novo nome"
+        valorInicial={secaoAtiva?.nome ?? ""}
+        carregando={processandoSecao}
+        onConfirmar={confirmarRenomear}
+        onCancelar={() => !processandoSecao && setRenomeando(false)}
+      />
+
+      <ConfirmDialog
+        aberto={excluindoSecao}
+        titulo="Excluir seção"
+        mensagem={`Excluir a seção "${secaoAtiva?.nome ?? ""}" e todos os itens dela? Essa ação não pode ser desfeita.`}
+        textoConfirmar="Excluir"
+        carregando={processandoSecao}
+        onConfirmar={confirmarExcluirSecao}
+        onCancelar={() => !processandoSecao && setExcluindoSecao(false)}
       />
     </div>
   );

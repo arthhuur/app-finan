@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Check, PartyPopper, AlertTriangle } from "lucide-react";
 import { AporteForm } from "./AporteForm";
 import { HistoricoAportes } from "./HistoricoAportes";
 import type { Meta } from "../types/meta";
@@ -71,7 +72,7 @@ export function MetaCard({ meta, onAporte, onExcluirAporte, onEditar, onExcluir 
           </p>
         </div>
         <span
-          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
             concluida
               ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"
               : vencida
@@ -79,7 +80,7 @@ export function MetaCard({ meta, onAporte, onExcluirAporte, onEditar, onExcluir 
               : "bg-teal-50 text-teal-700 dark:bg-teal-500/15 dark:text-teal-400"
           }`}
         >
-          {concluida ? "✓ " : ""}
+          {concluida && <Check className="h-3 w-3" />}
           {percentual}%
         </span>
       </div>
@@ -111,15 +112,15 @@ export function MetaCard({ meta, onAporte, onExcluirAporte, onEditar, onExcluir 
       )}
 
       {concluida && (
-        <p className="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
-          🎉 Meta concluída!
+        <p className="mt-3 flex items-center gap-2 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-medium text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+          <PartyPopper className="h-4 w-4" /> Meta concluída!
         </p>
       )}
 
       {infoPrazo && !concluida && (
         infoPrazo.vencida ? (
-          <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700 dark:bg-red-500/10 dark:text-red-400">
-            ⚠️ Prazo vencido. Faltam {formatarMoeda(faltante)} para concluir.
+          <p className="mt-3 flex items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-700 dark:bg-red-500/10 dark:text-red-400">
+            <AlertTriangle className="h-4 w-4 shrink-0" /> Prazo vencido. Faltam {formatarMoeda(faltante)} para concluir.
           </p>
         ) : (
           <p className="mt-3 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">

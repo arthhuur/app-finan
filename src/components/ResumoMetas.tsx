@@ -1,7 +1,15 @@
+import { Wallet, Target, CheckCircle2, AlarmClock, type LucideIcon } from "lucide-react";
 import type { Meta } from "../types/meta";
 
 const formatarMoeda = (valor: number) =>
   valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+type Item = {
+  titulo: string;
+  valor: string;
+  cor: string;
+  Icone: LucideIcon;
+};
 
 export function ResumoMetas({ metas }: { metas: Meta[] }) {
   const hoje = new Date();
@@ -15,28 +23,28 @@ export function ResumoMetas({ metas }: { metas: Meta[] }) {
   ).length;
   const progresso = totalAlvo > 0 ? Math.min(Math.round((totalGuardado / totalAlvo) * 100), 100) : 0;
 
-  const itens = [
-    { titulo: "Total guardado", valor: formatarMoeda(totalGuardado), cor: "text-teal-700 dark:text-teal-400", icone: "💰" },
-    { titulo: "Total das metas", valor: formatarMoeda(totalAlvo), cor: "text-slate-900 dark:text-slate-100", icone: "🎯" },
-    { titulo: "Concluídas", valor: `${concluidas} de ${metas.length}`, cor: "text-emerald-700 dark:text-emerald-400", icone: "✅" },
+  const itens: Item[] = [
+    { titulo: "Total guardado", valor: formatarMoeda(totalGuardado), cor: "text-teal-700 dark:text-teal-400", Icone: Wallet },
+    { titulo: "Total das metas", valor: formatarMoeda(totalAlvo), cor: "text-slate-900 dark:text-slate-100", Icone: Target },
+    { titulo: "Concluídas", valor: `${concluidas} de ${metas.length}`, cor: "text-emerald-700 dark:text-emerald-400", Icone: CheckCircle2 },
     {
       titulo: "Vencidas",
       valor: String(vencidas),
       cor: vencidas > 0 ? "text-red-600 dark:text-red-400" : "text-slate-900 dark:text-slate-100",
-      icone: "⏰",
+      Icone: AlarmClock,
     },
   ];
 
   return (
     <div className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {itens.map((i) => (
-          <div key={i.titulo} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+        {itens.map(({ titulo, valor, cor, Icone }) => (
+          <div key={titulo} className="rounded-xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{i.titulo}</p>
-              <span className="text-lg">{i.icone}</span>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{titulo}</p>
+              <Icone className={`h-5 w-5 ${cor}`} />
             </div>
-            <p className={`mt-2 text-2xl font-bold ${i.cor}`}>{i.valor}</p>
+            <p className={`mt-2 text-2xl font-bold ${cor}`}>{valor}</p>
           </div>
         ))}
       </div>
